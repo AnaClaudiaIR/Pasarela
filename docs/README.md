@@ -28,4 +28,4 @@ MODIFICACIONES:
 	necesite ser modificada también acorde a la gravedad, pues si la gravedad es muy alta la velocidad de salto no tendrá mucho efecto en el sprite. 
 	En resumen, que tanto la gravedad como la velocidad de salto sean de valores similares. 
 	
-	Las modificaciones se llevan a cabo en el inspector de "Jugador".
+	Las modificaciones se llevan a cabo en el inspector de "Jugador". Hicieron falta unos 5 intentos para poder ajustar bien la gravedad y la velocidad de salto. 
