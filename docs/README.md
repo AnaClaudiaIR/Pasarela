@@ -4,7 +4,8 @@ MODIFICACIONES:
 	
 	* Cambiar los colores
 	
-	* Cambiar el hueco por una pared que hay que saltar, por tanto hay que modificar los valores iniciales de gravedad y velocidad del salto para poder superarlo pues con los valores iniciales no llega.
+	* Cambiar el hueco por una pared que hay que saltar, por tanto hay que modificar los valores iniciales de gravedad y 
+	velocidad del salto para poder superarlo pues con los valores iniciales no llega.
 	
 	* Modificar velocidad de salto y gravedad:
 		
@@ -20,8 +21,11 @@ MODIFICACIONES:
 	
 	* Ajustando todos lo valores a 999999, el sprite no se mueve y se queda flotando en el aire, rompiendo el control. 
 	
-	Al saltar, el sprite va más alto, superando el obstaculo. Debido a la gravedad mucho más baja, el sprite tarda más en caer, además de llegar mucho más lejos y por tanto haciendo más dificíl controlarlo.
+	Al saltar, el sprite va más alto, superando el obstaculo. Debido a la gravedad mucho más baja, el sprite tarda más en caer, 
+	además de llegar mucho más lejos y por tanto haciendo más dificíl controlarlo.
 	
-	Lo ideal sería modificar la gravedad a unos valores entre 300-400 para evitar este problema. La velocidad de salto puedeque necesite ser modificada también acorde a la gravedad, pues si la gravedad es muy alta la velocidad de salto no tendrá mucho efecto en el sprite. En resumen, que tanto la gravedad como la velocidad de salto sean de valores similares. 
+	Lo ideal sería modificar la gravedad a unos valores entre 300-400 para evitar este problema. La velocidad de salto puede que 
+	necesite ser modificada también acorde a la gravedad, pues si la gravedad es muy alta la velocidad de salto no tendrá mucho efecto en el sprite. 
+	En resumen, que tanto la gravedad como la velocidad de salto sean de valores similares. 
 	
 	Las modificaciones se llevan a cabo en el inspector de "Jugador".
