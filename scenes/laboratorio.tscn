@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://52x6335vlcaj"]
+
+[ext_resource type="Script" uid="uid://bsclx8ep36ohv" path="res://scripts/laboratorio.gd" id="1"]
+[ext_resource type="Script" uid="uid://chcdj58yiq3e3" path="res://scripts/jugador.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://bcn5varkskox4" path="res://sprite/BLOB NORMAL.png" id="3_hhx0x"]
+
+[sub_resource type="RectangleShape2D" id="suelo"]
+size = Vector2(275.75, 196)
+
+[sub_resource type="RectangleShape2D" id="suelo_derecho"]
+size = Vector2(385, 36)
+
+[sub_resource type="RectangleShape2D" id="meta"]
+size = Vector2(44, 80)
+
+[sub_resource type="RectangleShape2D" id="jugador"]
+size = Vector2(24, 32)
+
+[node name="Laboratorio" type="Node2D" unique_id=1957935598]
+script = ExtResource("1")
+
+[node name="Titulo" type="Label" parent="." unique_id=931801287]
+offset_left = 28.0
+offset_top = 22.0
+theme_override_font_sizes/font_size = 30
+text = "La pasarela"
+
+[node name="Estado" type="Label" parent="." unique_id=859642721]
+offset_left = 28.0
+offset_top = 68.0
+theme_override_font_sizes/font_size = 18
+text = "Llega a la meta. ← → para moverte. Espacio para saltar. R para repetir"
+
+[node name="IndicadorMeta" type="Label" parent="." unique_id=1245972353]
+offset_left = 683.0
+offset_top = 208.0
+text = "META"
+
+[node name="PasarelaIzquierda" type="StaticBody2D" parent="." unique_id=999402650]
+position = Vector2(165, 330)
+
+[node name="Forma" type="CollisionShape2D" parent="PasarelaIzquierda" unique_id=1252793085]
+position = Vector2(-22.875, 82)
+shape = SubResource("suelo")
+
+[node name="Dibujo" type="Polygon2D" parent="PasarelaIzquierda" unique_id=1355399336]
+position = Vector2(-26.354143, 0.50001204)
+scale = Vector2(0.8402777, 1.0277785)
+color = Color(0.76862746, 0.32941177, 0.5882353, 1)
+polygon = PackedVector2Array(-165, -18, 123, -18, 123, 1, 123, 17, -20.157898, 18, -165, 18)
+
+[node name="PasarelaIzquierda2" type="StaticBody2D" parent="PasarelaIzquierda" unique_id=75956341]
+position = Vector2(208, -1)
+
+[node name="Forma2" type="CollisionShape2D" parent="PasarelaIzquierda/PasarelaIzquierda2" unique_id=2055731725]
+position = Vector2(-32, -62)
+shape = SubResource("suelo")
+
+[node name="Dibujo2" type="Polygon2D" parent="PasarelaIzquierda/PasarelaIzquierda2" unique_id=1049305849]
+position = Vector2(-16.182484, -70.24998)
+scale = Vector2(0.76859087, 4.986111)
+color = Color(0.76862746, 0.32941177, 0.5882353, 1)
+polygon = PackedVector2Array(-165, -18, -19.278778, -18.200562, 123, -18, 123, 1, 125.14136, 17.899715, -20.157898, 18, -165, 18)
+
+[node name="PasarelaDerecha" type="StaticBody2D" parent="." unique_id=311316622]
+position = Vector2(607.5, 330)
+
+[node name="Forma" type="CollisionShape2D" parent="PasarelaDerecha" unique_id=2096059166]
+shape = SubResource("suelo_derecho")
+
+[node name="Dibujo" type="Polygon2D" parent="PasarelaDerecha" unique_id=196746709]
+color = Color(0.7679404, 0.32992646, 0.5897848, 1)
+polygon = PackedVector2Array(-192.5, -18, 192.5, -18, 192.5, 18, -192.5, 18)
+
+[node name="Meta" type="Area2D" parent="." unique_id=625556646]
+position = Vector2(705, 272)
+collision_layer = 0
+collision_mask = 2
+
+[node name="Forma" type="CollisionShape2D" parent="Meta" unique_id=2083658940]
+shape = SubResource("meta")
+
+[node name="Dibujo" type="Polygon2D" parent="Meta" unique_id=1819632861]
+color = Color(0.45811915, 0.6885133, 0.67206436, 1)
+polygon = PackedVector2Array(-22, -40, 22, -40, 22, 40, -22, 40)
+
+[node name="Jugador" type="CharacterBody2D" parent="." unique_id=1513662374]
+position = Vector2(65, 275)
+collision_layer = 2
+script = ExtResource("2")
+frenado = 300.0
+gravedad = 300.0
+velocidad_salto = 350.0
+
+[node name="Forma" type="CollisionShape2D" parent="Jugador" unique_id=759131432]
+shape = SubResource("jugador")
+
+[node name="Dibujo" type="Polygon2D" parent="Jugador" unique_id=2057564993]
+color = Color(0.5634022, 0.3961774, 0.8413053, 1)
+polygon = PackedVector2Array(-12, -16, 12, -16, 12, 16, -12, 16)
+
+[node name="BlobNormal" type="Sprite2D" parent="Jugador" unique_id=41128441]
+position = Vector2(-1, -1)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("3_hhx0x")
+
+[connection signal="body_entered" from="Meta" to="." method="_on_meta_body_entered"]
